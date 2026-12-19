@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><script>document.documentElement.className="js"</script>
+<title>ФИТО·ЛАБ — растения и фитолампы</title>
+<meta name="claude:search" content="Интернет-магазин комнатных растений, фитоламп, грунтов, горшков и удобрений. Тёмный дизайн, где курсор работает как фитолампа и подсвечивает растения. Каталог с фильтрами, корзина, блок про свет для растений.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap">
+<style>
+:root{--bg:#07100a;--card:#0f1d14;--ink:#e9f5e4;--mute:#8fa890;--lime:#c6ff4d;--pink:#ff3ea5;--line:#22392a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Unbounded,"Arial Black",Arial,sans-serif}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle 260px at var(--x,50%) var(--y,30%),rgba(255,62,165,.28),rgba(198,255,77,.06) 55%,transparent 75%);mix-blend-mode:screen}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(7,16,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--pink)}
+nav a{color:var(--mute);text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:var(--lime)}
+.cartbtn{background:var(--lime);color:#07100a;border:0;border-radius:99px;padding:8px 16px;font-weight:600;cursor:pointer;margin-left:20px}
+.hero{min-height:88vh;padding:8vh 5vw 4vh;position:relative;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(38px,9vw,120px);line-height:.95;font-weight:800;text-transform:uppercase}
+.hero h1 span{color:transparent;-webkit-text-stroke:2px var(--lime)}
+.hero p{max-width:520px;color:var(--mute);margin:24px 0}
+.cta{display:inline-block;width:fit-content;background:var(--pink);color:#fff;text-decoration:none;padding:14px 28px;border-radius:99px;font-weight:600;box-shadow:0 0 40px rgba(255,62,165,.5)}
+.plants{position:absolute;right:3vw;bottom:0;display:flex;align-items:flex-end;gap:2vw;font-size:clamp(70px,16vw,220px);opacity:.28;filter:grayscale(.8) brightness(.6)}
+.plants i{font-style:normal;display:block;animation:sway 6s ease-in-out infinite;transform-origin:bottom}
+.plants i:nth-child(2){animation-delay:-2s}.plants i:nth-child(3){animation-delay:-4s}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;color:var(--lime);font-family:Unbounded,sans-serif;font-size:14px}
+.marq div{display:inline-block;animation:m 28s linear infinite}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:10vh 5vw}
+h2{font-size:clamp(28px,5vw,56px);margin-bottom:28px;font-weight:800}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tabs button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--lime);color:#07100a;border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--pink);box-shadow:0 10px 40px rgba(255,62,165,.2)}
+.card .ic{font-size:72px;text-align:center;margin:10px 0;filter:drop-shadow(0 0 18px rgba(198,255,77,.35))}
+.card small{color:var(--mute)}
+.card h3{font-size:15px;margin:4px 0 12px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row b{font-size:18px;color:var(--lime)}
+.add{background:none;border:1px solid var(--lime);color:var(--lime);border-radius:99px;width:40px;height:40px;font-size:22px;cursor:pointer}
+.add:hover{background:var(--lime);color:#07100a}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;background:var(--card);border-radius:32px;border:1px solid var(--line)}
+.stage{height:300px;border-radius:24px;position:relative;display:flex;align-items:flex-end;justify-content:center;font-size:130px;overflow:hidden;background:#050a07;transition:box-shadow .3s}
+.stage span{transform-origin:bottom;transition:transform .3s,filter .3s}
+.stage:before{content:"";position:absolute;top:0;left:50%;width:150px;height:14px;margin-left:-75px;background:var(--pink);border-radius:0 0 12px 12px;box-shadow:0 0 var(--g,30px) var(--g2,10px) var(--pink)}
+input[type=range]{width:100%;accent-color:var(--pink);margin:16px 0}
+.lab p{color:var(--mute)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.perks div{border-left:2px solid var(--pink);padding-left:16px}
+.perks h3{font-size:15px;margin-bottom:6px}.perks p{color:var(--mute);font-size:14px}
+footer{padding:8vh 5vw;border-top:1px solid var(--line);color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer h2{color:var(--ink);margin:0 0 10px}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:var(--card);z-index:30;transform:translateX(100%);transition:.35s;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;border-left:1px solid var(--pink);display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#items{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it button{background:none;border:0;color:var(--pink);cursor:pointer}
+#drawer .cta{border:0;cursor:pointer;width:100%;text-align:center;font:inherit;font-weight:600}
+.tot{display:flex;justify-content:space-between;margin:14px 0;font-weight:600}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,100px);background:var(--lime);color:#07100a;padding:10px 20px;border-radius:99px;z-index:40;transition:.3s;font-weight:600}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){.lab{grid-template-columns:1fr;padding:20px}nav a.l{display:none}.plants{opacity:.15}}
+.ring{position:absolute;right:5vw;top:50%;margin-top:-120px;width:200px;height:240px;perspective:900px}
+.ring div{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.ring span{position:absolute;left:50%;top:50%;width:110px;margin:-60px 0 0 -55px;font-size:84px;text-align:center;transform:rotateY(calc(var(--i)*60deg)) translateZ(230px);filter:drop-shadow(0 0 22px rgba(255,62,165,.55))}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.card.tilt,.rev div{transform-style:preserve-3d;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,border-color .3s,box-shadow .3s}
+.card.tilt:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.card .ic img{width:100%;height:150px;object-fit:cover;border-radius:14px;display:block}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;perspective:900px}
+.rev div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.js .rv{opacity:0;translate:0 50px;rotate:x 25deg;transition:opacity .8s,translate .8s,rotate .8s}
+.js .rv.in{opacity:1;translate:0 0;rotate:x 0deg}
+html:not(.js) .cartbtn,html:not(.js) .tabs,html:not(.js) #drawer,html:not(.js) #pw{display:none}
+a.add{display:grid;place-items:center;text-decoration:none}
+.card,.rev div{min-width:0}
+.rev p{margin:10px 0;font-size:14px}.rev b{color:var(--lime);font-size:13px}
+.wa{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;background:#25d366;color:#07100a;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 0 30px rgba(37,211,102,.5)}
+@media(max-width:760px){.ring{position:relative;right:auto;top:auto;margin:10px auto 0;transform:scale(.62);transform-origin:center top;height:170px}.hero{min-height:auto;padding-top:5vh}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:14px;border-radius:18px}.card h3{font-size:13px}.card .ic{font-size:56px}.card .ic img{height:110px}.add{width:44px;height:44px}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tabs button{white-space:nowrap;padding:10px 18px}section{padding:7vh 5vw}.cartbtn{padding:10px 16px}}
+.q{display:flex;align-items:center;gap:10px;white-space:nowrap}.q button{width:34px;height:34px;border:1px solid var(--line)!important;border-radius:50%;color:var(--ink)!important;font-size:18px}.clr{background:none;border:0;color:var(--mute);margin-bottom:10px;cursor:pointer;font:inherit}
+#bar{display:none;position:fixed;left:84px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25}#bar.show{display:block}#bar button{width:100%;background:var(--lime);color:#07100a;border:0;border-radius:99px;padding:16px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 0 30px rgba(198,255,77,.35)}
+.nsf{margin-top:24px;background:var(--card);border:1px solid var(--pink);border-radius:22px;padding:20px}.nsf textarea{width:100%;margin-top:12px;background:#050a07;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:14px}
+html:not(.js) #sh{display:none}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<nav><div class="logo">ФИТО<b>·</b>ЛАБ</div><div><a class="l" href="#shop">Каталог</a><a class="l" href="#contact">Контакты</a><button class="cartbtn" onclick="drawer.classList.toggle('open')">Корзина <span id="cnt">0</span></button></div></nav>
+
+<header class="hero">
+<h1>Свет<br>для <span>жизни</span></h1>
+<p>Растения, фитолампы, грунты и всё для вашего зелёного магазина или домашних джунглей. Подсветите страницу курсором — как лампой.</p>
+<a class="cta" href="#shop">Выбрать растения</a>
+<div class="ring"><div><span style="--i:0">🌿</span><span style="--i:1">💡</span><span style="--i:2">🪴</span><span style="--i:3">🌵</span><span style="--i:4">🌴</span><span style="--i:5">🌱</span></div></div>
+</header>
+
+<div class="marq"><div id="mq">ФИТОЛАМПЫ ✦ РАСТЕНИЯ ✦ ГРУНТЫ ✦ ГОРШКИ ✦ ФИТОЛАМПЫ ✦ РАСТЕНИЯ ✦ ГРУНТЫ ✦ ГОРШКИ ✦ ФИТОЛАМПЫ ✦ РАСТЕНИЯ ✦ ГРУНТЫ ✦ ГОРШКИ ✦ ФИТОЛАМПЫ ✦ РАСТЕНИЯ ✦ ГРУНТЫ ✦ ГОРШКИ ✦ ФИТОЛАМПЫ ✦ РАСТЕНИЯ ✦ ГРУНТЫ ✦ ГОРШКИ ✦ ФИТОЛАМПЫ ✦ РАСТЕНИЯ ✦ ГРУНТЫ ✦ ГОРШКИ ✦ </div></div>
+
+<section id="shop">
+<h2>Каталог</h2>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"><div class="card tilt"><div class="ic">🪴</div><small>Растения</small><h3>Монстера делициоза</h3><div class="row"><b>8 500 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%9C%D0%BE%D0%BD%D1%81%D1%82%D0%B5%D1%80%D0%B0%20%D0%B4%D0%B5%D0%BB%D0%B8%D1%86%D0%B8%D0%BE%D0%B7%D0%B0" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">🌿</div><small>Растения</small><h3>Фикус Бенджамина</h3><div class="row"><b>6 200 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A4%D0%B8%D0%BA%D1%83%D1%81%20%D0%91%D0%B5%D0%BD%D0%B4%D0%B6%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">🌵</div><small>Растения</small><h3>Суккулент микс</h3><div class="row"><b>2 400 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A1%D1%83%D0%BA%D0%BA%D1%83%D0%BB%D0%B5%D0%BD%D1%82%20%D0%BC%D0%B8%D0%BA%D1%81" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">🌴</div><small>Растения</small><h3>Пальма хамедорея</h3><div class="row"><b>9 800 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%9F%D0%B0%D0%BB%D1%8C%D0%BC%D0%B0%20%D1%85%D0%B0%D0%BC%D0%B5%D0%B4%D0%BE%D1%80%D0%B5%D1%8F" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">💡</div><small>Фитолампы</small><h3>Фитолампа LED 30 Вт</h3><div class="row"><b>12 500 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A4%D0%B8%D1%82%D0%BE%D0%BB%D0%B0%D0%BC%D0%BF%D0%B0%20LED%2030%20%D0%92%D1%82" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">💡</div><small>Фитолампы</small><h3>Фитолампа-лента 5 м</h3><div class="row"><b>9 900 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A4%D0%B8%D1%82%D0%BE%D0%BB%D0%B0%D0%BC%D0%BF%D0%B0-%D0%BB%D0%B5%D0%BD%D1%82%D0%B0%205%20%D0%BC" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">🔆</div><small>Фитолампы</small><h3>Фитопрожектор 100 Вт</h3><div class="row"><b>27 000 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A4%D0%B8%D1%82%D0%BE%D0%BF%D1%80%D0%BE%D0%B6%D0%B5%D0%BA%D1%82%D0%BE%D1%80%20100%20%D0%92%D1%82" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">⏲️</div><small>Фитолампы</small><h3>Таймер для ламп</h3><div class="row"><b>3 200 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A2%D0%B0%D0%B9%D0%BC%D0%B5%D1%80%20%D0%B4%D0%BB%D1%8F%20%D0%BB%D0%B0%D0%BC%D0%BF" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">🏺</div><small>Горшки и грунт</small><h3>Горшок керамика 20 см</h3><div class="row"><b>3 500 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%93%D0%BE%D1%80%D1%88%D0%BE%D0%BA%20%D0%BA%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0%2020%20%D1%81%D0%BC" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">🌱</div><small>Горшки и грунт</small><h3>Грунт универсал 10 л</h3><div class="row"><b>2 200 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%93%D1%80%D1%83%D0%BD%D1%82%20%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B0%D0%BB%2010%20%D0%BB" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">🧪</div><small>Уход</small><h3>Удобрение жидкое</h3><div class="row"><b>1 800 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A3%D0%B4%D0%BE%D0%B1%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D0%B5" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">💧</div><small>Уход</small><h3>Опрыскиватель 1 л</h3><div class="row"><b>1 400 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%9E%D0%BF%D1%80%D1%8B%D1%81%D0%BA%D0%B8%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%201%20%D0%BB" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div><div class="card tilt"><div class="ic">✂️</div><small>Уход</small><h3>Секатор садовый</h3><div class="row"><b>3 900 ₸</b><a class="add" href="https://wa.me/77773572181?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%A1%D0%B5%D0%BA%D0%B0%D1%82%D0%BE%D1%80%20%D1%81%D0%B0%D0%B4%D0%BE%D0%B2%D1%8B%D0%B9" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">→</a></div></div></div>
+<noscript><form class="nsf" action="https://wa.me/77773572181" method="get" target="_blank"><h3>Заказ в WhatsApp</h3><p>Замените 0 на нужное количество и отправьте.</p><textarea name="text" rows="15">Здравствуйте! Хочу заказать:
+Монстера делициоза — 8 500 ₸ — кол-во: 0
+Фикус Бенджамина — 6 200 ₸ — кол-во: 0
+Суккулент микс — 2 400 ₸ — кол-во: 0
+Пальма хамедорея — 9 800 ₸ — кол-во: 0
+Фитолампа LED 30 Вт — 12 500 ₸ — кол-во: 0
+Фитолампа-лента 5 м — 9 900 ₸ — кол-во: 0
+Фитопрожектор 100 Вт — 27 000 ₸ — кол-во: 0
+Таймер для ламп — 3 200 ₸ — кол-во: 0
+Горшок керамика 20 см — 3 500 ₸ — кол-во: 0
+Грунт универсал 10 л — 2 200 ₸ — кол-во: 0
+Удобрение жидкое — 1 800 ₸ — кол-во: 0
+Опрыскиватель 1 л — 1 400 ₸ — кол-во: 0
+Секатор садовый — 3 900 ₸ — кол-во: 0</textarea><button class="cta" type="submit" style="border:0;cursor:pointer;font:inherit;font-weight:600;margin-top:12px">Отправить в WhatsApp</button></form></noscript>
+</section>
+
+<section>
+<h2>Отзывы</h2>
+<div class="rev">
+<div class="rv tilt"><b>★★★★★</b><p>Взяла монстеру и лампу. Приехала в целости, через месяц новый лист!</p><small>— Айгерим</small></div>
+<div class="rv tilt"><b>★★★★★</b><p>Помогли подобрать фитолампу под стеллаж. Всё растёт отлично.</p><small>— Данияр</small></div>
+<div class="rv tilt"><b>★★★★★</b><p>Удобно заказывать через WhatsApp, ответили за пару минут.</p><small>— Мадина</small></div>
+</div>
+</section>
+
+<section>
+<h2>Почему мы</h2>
+<div class="perks">
+<div><h3>Живые гарантии</h3><p>Заменим растение, если оно не прижилось в первые 14 дней.</p></div>
+<div><h3>Подбор света</h3><p>Поможем выбрать лампу под площадь и вид растений.</p></div>
+<div><h3>Оптом для магазинов</h3><p>Горшки, грунты и удобрения со скидкой от партии.</p></div>
+<div><h3>Бережная упаковка</h3><p>Доставка растений в защитных коробках.</p></div>
+</div>
+</section>
+
+<footer id="contact">
+<div><h2>Напишите нам</h2><p>Заказы принимаем в WhatsApp.<br><a href="https://wa.me/77773572181" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:none">+7 777 357 21 81</a></p></div>
+<div>Ежедневно 10:00–20:00<br>© ФИТО·ЛАБ<br><br><button class="cta" id="sh" style="border:0;cursor:pointer;font:inherit;font-weight:600">Поделиться сайтом</button></div>
+</footer>
+
+<aside id="drawer"><div class="row" style="margin-bottom:12px"><h3>Корзина</h3><button class="add" style="width:34px;height:34px" onclick="drawer.classList.remove('open')">×</button></div>
+<div id="items"></div>
+<div class="tot"><span>Итого</span><span id="sum">0 ₸</span></div>
+<button class="clr" onclick="clr()">Очистить корзину</button>
+<button class="cta" onclick="buy()">Заказать в WhatsApp</button></aside>
+<a class="wa" id="wa" href="https://wa.me/77773572181" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<div id="bar"><button onclick="drawer.classList.add('open')">🛒 Корзина: <span id="bn"></span> — оформить</button></div>
+<div id="toast"></div>
+
+<script>
+var P=[
+["pl","🪴","Монстера делициоза","Растения",8500],
+["pl","🌿","Фикус Бенджамина","Растения",6200],
+["pl","🌵","Суккулент микс","Растения",2400],
+["pl","🌴","Пальма хамедорея","Растения",9800],
+["li","💡","Фитолампа LED 30 Вт","Фитолампы",12500],
+["li","💡","Фитолампа-лента 5 м","Фитолампы",9900],
+["li","🔆","Фитопрожектор 100 Вт","Фитолампы",27000],
+["li","⏲️","Таймер для ламп","Фитолампы",3200],
+["su","🏺","Горшок керамика 20 см","Горшки и грунт",3500],
+["su","🌱","Грунт универсал 10 л","Горшки и грунт",2200],
+["su","🧪","Удобрение жидкое","Уход",1800],
+["su","💧","Опрыскиватель 1 л","Уход",1400],
+["su","✂️","Секатор садовый","Уход",3900]
+];
+var cats=["Все"].concat(P.map(function(p){return p[3]}).filter(function(v,i,a){return a.indexOf(v)==i}));
+var cur="Все",cart={};
+var $=function(i){return document.getElementById(i)};
+function fm(n){return n.toLocaleString("ru-RU")+" ₸"}
+function tabs(){$("tabs").innerHTML=cats.map(function(c){return '<button class="'+(c==cur?'on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>'}).join("")}
+function setCat(c){cur=c;tabs();grid()}
+function grid(){$("grid").innerHTML=P.map(function(p,i){return (cur=="Все"||p[3]==cur)?'<div class="card tilt"><div class="ic">'+(p[5]?'<img src="'+p[5]+'" alt="'+p[1]+'" onerror="this.outerHTML=this.alt">':p[1])+'</div><small>'+p[3]+'</small><h3>'+p[2]+'</h3><div class="row"><b>'+fm(p[4])+'</b><button class="add" aria-label="В корзину" onclick="add('+i+')">+</button></div></div>':""}).join("")}
+var WA="77773572181";
+$("wa").href="https://wa.me/"+WA;
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".tilt");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*16+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*16+"deg")}});
+document.addEventListener("pointerout",function(e){var c=e.target.closest&&e.target.closest(".tilt");if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add("in")})});document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(e.t);e.t=setTimeout(function(){e.classList.remove("show")},2200)}
+var drawer=$("drawer");
+document.addEventListener("pointermove",function(e){var g=$("glow").style;g.setProperty("--x",e.clientX+"px");g.setProperty("--y",e.clientY+"px")});
+$("mq").innerHTML=Array(12).join("ФИТОЛАМПЫ ✦ РАСТЕНИЯ ✦ ГРУНТЫ ✦ ГОРШКИ ✦ ").slice(0);
+function save(){try{localStorage.setItem("fl_cart",JSON.stringify(cart))}catch(e){}}
+try{var sv=JSON.parse(localStorage.getItem("fl_cart")||"{}");for(var k in sv)if(P[k]&&sv[k]>0)cart[k]=sv[k]}catch(e){}
+function add(i){cart[i]=(cart[i]||0)+1;draw();toast("Добавлено: "+P[i][2])}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<1)delete cart[i];draw()}
+function clr(){cart={};draw()}
+function tot(){var n=0,s=0;for(var i in cart){n+=cart[i];s+=cart[i]*P[i][4]}return[n,s]}
+function draw(){var t=tot(),k=Object.keys(cart);$("cnt").textContent=t[0];$("items").innerHTML=k.length?k.map(function(i){return '<div class="it"><span>'+P[i][1]+' '+P[i][2]+'<br><small>'+fm(P[i][4])+'</small></span><span class="q"><button onclick="chg('+i+',-1)">−</button><b>'+cart[i]+'</b><button onclick="chg('+i+',1)">+</button></span></div>'}).join(""):'<p style="color:var(--mute)">Пока пусто. Добавьте товары кнопкой +</p>';$("sum").textContent=fm(t[1]);$("bar").classList.toggle("show",t[0]>0);$("bn").textContent=t[0]+" шт · "+fm(t[1]);save()}
+function buy(){var k=Object.keys(cart);if(!k.length){toast("Корзина пуста");return}var m="Здравствуйте! Хочу заказать:\n"+k.map(function(i){return "• "+P[i][2]+" × "+cart[i]+" = "+fm(P[i][4]*cart[i])}).join("\n")+"\nИтого: "+fm(tot()[1]);var a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast("Открываем WhatsApp…")}
+$("sh").onclick=function(){var u=location.href;if(location.protocol=="file:"){toast("Загрузите сайт на хостинг, чтобы получить ссылку");return}if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast("Ссылка скопирована")},function(){toast(u)})}else toast(u)};
+tabs();grid();draw();
+</script>
+</body>
+</html>
